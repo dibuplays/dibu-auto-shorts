@@ -28,7 +28,7 @@ python -m PyInstaller --noconfirm --clean --windowed --onedir --name DibuAutoSho
 
 1. Update VERSION in app_config.py, the default in packaging/windows.iss, download filenames in docs, and RELEASE_NOTES.md together.
 2. Test the installer on a Windows streaming PC, including a private upload with the intended channel. CI cannot prove Google sign-in or a real upload works for a particular account.
-3. Create and push a `v1.0.0` tag (adjust for the version). A successful tagged workflow publishes the installer, portable ZIP, and SHA256SUMS.txt to GitHub Releases.
+3. Push to main. Once the build passes, the workflow publishes the installer, portable ZIP, and SHA256SUMS.txt if this VERSION has no existing release. It never replaces an existing release's binaries. A version tag such as `v1.0.0` also builds/publishes when that release does not exist yet.
 
 The first release should be treated as a beta until the real Windows/YouTube test is recorded. The app is unsigned. Set up code signing before presenting it as a broadly trusted Windows installer.
 
